@@ -1,0 +1,16 @@
+---
+title: "Methods & Data"
+body-classes: "placeholder-page"
+---
+
+::: {.placeholder-shell}
+<span class="page-status">Page preview</span>
+
+# Methods & Data {.placeholder-title}
+
+This page is ready for the project notes.
+
+<div class="empty-analysis" aria-label="Empty methods and data area">
+  <span>No content added yet</span>
+</div>
+:::

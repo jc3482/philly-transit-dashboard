@@ -1,0 +1,16 @@
+---
+title: "Weekday vs Weekend"
+body-classes: "placeholder-page"
+---
+
+::: {.placeholder-shell}
+<span class="page-status">Page preview</span>
+
+# Weekday vs Weekend {.placeholder-title}
+
+This page is ready for the next analysis.
+
+<div class="empty-analysis" aria-label="Empty analysis area">
+  <span>No charts added yet</span>
+</div>
+:::

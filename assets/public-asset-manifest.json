@@ -1,0 +1,12 @@
+{
+  "prepared_at_utc": "2026-12-02T23:45:10.013086+00:00",
+  "map": "maps/monthly-boarding.html",
+  "map_sha256": "f2edc2142a3bf7b187c22625c326b657d2d532df1d1dee46334d45a6533b0e4d",
+  "months": 32,
+  "stops": 7500,
+  "tracts": 408,
+  "mapped_trips": 7048894,
+  "data_type": "Aggregate monthly treatment boarding counts by stop and mode.",
+  "time_basis": "America/New_York local time as recorded in the source.",
+  "individual_trip_rows_included": false
+}

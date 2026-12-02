@@ -1,0 +1,45 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - weekday-weekend.qmd
+    - time-of-day.qmd
+    - methods-data.qmd
+  resources:
+    - assets/
+    - maps/
+
+website:
+  title: "Where Philadelphia boards"
+  site-url: https://jc3482.github.io/philly-transit-dashboard/
+  repo-url: https://github.com/jc3482/philly-transit-dashboard
+  search: false
+  navbar:
+    background: "#102c48"
+    foreground: "#ffffff"
+    pinned: true
+    collapse-below: lg
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: weekday-weekend.qmd
+        text: Weekday vs Weekend
+      - href: time-of-day.qmd
+        text: Time of Day
+      - href: methods-data.qmd
+        text: Methods & Data
+
+format:
+  html:
+    theme: default
+    css: assets/dashboard.css
+    include-after-body: _includes/dashboard-footer.html
+    toc: false
+    page-layout: full
+    anchor-sections: false
+    smooth-scroll: false
+    lang: en
+
+execute:
+  enabled: false

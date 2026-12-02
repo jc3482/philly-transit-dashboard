@@ -1,0 +1,13 @@
+_site/
+.quarto/
+__pycache__/
+.DS_Store
+.venv*/
+data/
+*.csv
+*.csv.gz
+*.ipynb
+*.zip
+.env*
+
+/.quarto/
