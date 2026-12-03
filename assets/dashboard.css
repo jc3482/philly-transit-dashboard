@@ -28,7 +28,7 @@ body {
 .navbar .nav-link.active { color: #fff !important; background: #ffffff18; box-shadow: inset 0 -2px #e1ad54; }
 .navbar-brand:hover { color: #fff; }
 .site-brand { margin-left: auto; padding: 5px 9px; background: #fff; border-radius: 4px; flex-shrink: 0; }
-.site-brand img { width: 165px; height: auto; display: block; }
+.site-brand img { width: 240px; height: auto; display: block; }
 .navbar-collapse { gap: 16px; }
 
 #quarto-content { padding: 0; }
@@ -49,7 +49,7 @@ h1.placeholder-title { margin: 18px 0 12px; font-size: 38px; font-weight: 600; l
   .navbar-title { font-size: 21px; }
   .navbar-brand { margin-right: 12px; }
   .navbar .nav-link { padding: 9px 10px !important; }
-  .site-brand img { width: 145px; }
+  .site-brand img { width: 200px; }
 }
 @media (max-width: 991px) {
   #quarto-header .navbar { min-height: 78px; padding: 15px 20px; }

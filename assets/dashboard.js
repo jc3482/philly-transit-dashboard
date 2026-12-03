@@ -5,8 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const brand = document.createElement('div');
     brand.className = 'site-brand';
     const image = document.createElement('img');
-    image.src = 'assets/georgetown-logo.png';
-    image.alt = 'Georgetown University';
+    image.src = 'assets/BetterGovernmentLab-Logo-orangeAndBlack.png';
+    image.alt = 'Better Government Lab';
     brand.appendChild(image);
     collapse.appendChild(brand);
   }
