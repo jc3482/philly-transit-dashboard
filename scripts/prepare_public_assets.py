@@ -53,7 +53,8 @@ if(new URLSearchParams(location.search).get('embed')==='1'){
     assets.mkdir(exist_ok=True)
     target = maps / 'monthly-boarding.html'
     target.write_text(html, encoding='utf-8')
-    shutil.copyfile(logo, assets / 'georgetown-logo.png')
+    if logo.resolve() != (assets / 'georgetown-logo.png').resolve():
+        shutil.copyfile(logo, assets / 'georgetown-logo.png')
     manifest = {
         'prepared_at_utc': datetime.now(timezone.utc).isoformat(),
         'map': 'maps/monthly-boarding.html',
@@ -76,6 +77,6 @@ if __name__ == '__main__':
     parser.add_argument('--source-map', type=Path,
         default=RESEARCH / 'data/geo_outputs/philadelphia_monthly_leaflet.html')
     parser.add_argument('--logo', type=Path,
-        default=RESEARCH / 'data/geo-inputs/assets/georgetown-logo.png')
+        default=SITE / 'assets/georgetown-logo.png')
     args = parser.parse_args()
     prepare(args.source_map, args.logo)

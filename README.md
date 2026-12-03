@@ -1,15 +1,15 @@
 # Philadelphia transit dashboard
 
-A static Quarto website with an existing interactive boarding map and three empty page previews.
+A static Quarto website with an existing interactive boarding map and a weekday and holiday analysis, plus two empty page previews.
 
 ## Pages
 
 * Overview contains the monthly Leaflet map, travel type filters, top 15 stops, and timeline.
-* Weekday vs Weekend is an empty page for a future analysis.
+* Weekday vs Weekend compares average Monday to Sunday trips and daily counts around Thanksgiving, Black Friday, and Christmas. Switch between year and travel type comparisons.
 * Time of Day is an empty page for a future analysis.
 * Methods & Data is an empty page for project notes.
 
-The extra pages deliberately have no charts or findings yet.
+Time of Day and Methods & Data deliberately have no charts or findings yet.
 
 ## Architecture
 
@@ -43,7 +43,7 @@ python3 scripts/prepare_public_assets.py \
 quarto render
 ```
 
-Inside the original research project, the preparation script also recognizes the default sibling data paths, so its arguments can be omitted.
+Inside the original research project, run `.venv-geo/bin/python pipeline/build_dashboard.py` from the project root to regenerate and stage the map together. The local generator and editable template live in `pipeline/`. Geographic inputs and matched trip records remain in `data/`. The staging script defaults to the existing dashboard logo, so the PNG has a single editable source.
 
 ## Edit the interface
 
@@ -51,7 +51,7 @@ Inside the original research project, the preparation script also recognizes the
 * The four `.qmd` files define page content.
 * `assets/dashboard.css` controls the shared layout and appearance.
 * `assets/dashboard.js` adapts the embedded map to the dashboard shell.
-* `maps/monthly-boarding.html` is the prepared map, not its editable source template. Edit the research template and regenerate it before staging an update.
+* `maps/monthly-boarding.html` is the prepared map, not its editable source template. Edit `pipeline/templates/monthly_leaflet.html` in the research workspace and regenerate it before staging an update.
 
 ## Publish to GitHub Pages
 
@@ -68,3 +68,9 @@ The workflow only renders the prepared public website. It does not run the resea
 Only aggregate counts, stop locations, tract boundaries, and public visual assets are included. Individual trip rows, rider IDs, card numbers, notebooks, and the research data directory are not part of this repository or deployment. Browser data remain downloadable by visitors. The staging check detects individual trip fields but is not a substitute for the project's disclosure review.
 
 The standalone map still works separately. This website uses multiple files and should be shared by URL or as the complete rendered `_site/` directory.
+
+## Weekday and holiday data
+
+`assets/weekday-weekend-data.js` contains only daily trip counts by mode and calendar metadata. In the research workspace, `pipeline/build_weekday_weekend.py` generates it from the matched trip records and reconciles every monthly mode total against the Overview map. `pipeline/build_dashboard.py` refreshes both analyses.
+
+The weekday chart averages observed dates rather than summing unequal numbers of weekdays. Holiday windows cover seven days before and after the actual holiday. Missing dates stay missing. The named holiday exclusion only removes Thanksgiving, Black Friday, and Christmas. Local New York timestamps are used as recorded. No UTC conversion is applied.

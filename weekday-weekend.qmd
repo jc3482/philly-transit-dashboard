@@ -1,16 +1,38 @@
 ---
 title: "Weekday vs Weekend"
-body-classes: "placeholder-page"
+body-classes: "patterns-page"
 ---
 
-::: {.placeholder-shell}
-<span class="page-status">Page preview</span>
-
-# Weekday vs Weekend {.placeholder-title}
-
-This page is ready for the next analysis.
-
-<div class="empty-analysis" aria-label="Empty analysis area">
-  <span>No charts added yet</span>
+```{=html}
+<div class="patterns-shell" id="travel-patterns">
+  <div class="patterns-heading"><span class="page-status">Travel patterns</span><h1>Weekday vs Weekend</h1>
+  <p>See how boarding activity changes through the week and around the holidays.</p></div>
+  <div class="patterns-tabs" role="group" aria-label="Choose a time pattern">
+    <button type="button" data-view="week" aria-pressed="true">A typical week</button>
+    <button type="button" data-view="thanksgiving" aria-pressed="false">Thanksgiving</button>
+    <button type="button" data-view="black_friday" aria-pressed="false">Black Friday</button>
+    <button type="button" data-view="christmas" aria-pressed="false">Christmas</button>
+  </div>
+  <div class="patterns-controls">
+    <label>Compare<select id="pattern-compare"><option value="years">Years</option><option value="modes">Travel types</option></select></label>
+    <label id="pattern-mode-label">Travel type<select id="pattern-mode"><option value="all">All travel types</option></select></label>
+    <label id="pattern-year-label" hidden>Year<select id="pattern-year"><option value="all">All available years</option></select></label>
+    <label class="patterns-check" id="pattern-exclude-label"><input type="checkbox" id="pattern-exclude" checked> Exclude Thanksgiving, Black Friday and Christmas</label>
+  </div>
+  <div id="pattern-summary" class="patterns-summary" aria-live="polite"></div>
+  <section class="patterns-card" aria-labelledby="pattern-chart-title">
+    <div class="patterns-chart-heading"><div><h2 id="pattern-chart-title">Average trips by day of the week</h2><p id="pattern-chart-subtitle"></p></div><div id="pattern-legend" class="patterns-legend"></div></div>
+    <div class="patterns-scroll"><div id="pattern-chart" class="patterns-chart"></div></div>
+    <p id="pattern-message" class="patterns-message" aria-live="polite"></p>
+    <details class="patterns-table"><summary>View the chart data</summary><div id="pattern-table"></div></details>
+  </section>
+  <div class="patterns-notes"><strong>How to read this</strong>
+    <p id="pattern-reading"></p>
+    <p id="pattern-coverage"></p>
+    <p>Counts describe successful treatment boardings at mapped stops in Philadelphia, not all SEPTA riders. Travel type follows the trip record: Trackless Trolley is included in Bus, Heavy Rail in Metro, and Light Rail Vehicle in Trolley. Regional Rail is also available so the totals match the Overview.</p>
+    <p>Years can differ in participant numbers and data coverage. These are trip counts, not trips per participant. A difference between lines does not by itself show a holiday effect or a change in travel preferences.</p>
+  </div>
 </div>
-:::
+<script src="assets/weekday-weekend-data.js"></script>
+<script src="assets/weekday-weekend.js"></script>
+```

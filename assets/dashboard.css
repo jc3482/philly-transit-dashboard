@@ -67,3 +67,54 @@ h1.placeholder-title { margin: 18px 0 12px; font-size: 38px; font-weight: 600; l
   .placeholder-shell { padding: 35px 20px; }
   .empty-analysis { min-height: 310px; }
 }
+
+/* Weekday and holiday charts share the dashboard's navigation and colors. */
+.patterns-shell { max-width: 1320px; padding: 38px 44px 55px; margin: auto; }
+.patterns-heading h1 { font-size: 36px; font-weight: 650; letter-spacing: -1px; margin: 14px 0 8px; }
+.patterns-heading p { color: var(--dashboard-muted); margin-bottom: 25px; }
+.patterns-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 22px; }
+.patterns-tabs button { background: white; color: var(--dashboard-ink); border: 1px solid var(--dashboard-border); padding: 10px 18px; border-radius: 6px; font: inherit; font-size: 14px; cursor: pointer; }
+.patterns-tabs button[aria-pressed="true"] { background: var(--dashboard-navy); border-color: var(--dashboard-navy); color: white; }
+.patterns-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px; margin-bottom: 24px; }
+.patterns-controls label { font-size: 13px; color: var(--dashboard-muted); }
+.patterns-controls select { display: block; margin-top: 5px; padding: 9px 35px 9px 11px; border: 1px solid #cad6e0; background: white; color: var(--dashboard-ink); border-radius: 5px; min-width: 180px; font: inherit; font-size: 15px; }
+.patterns-controls .patterns-check { display: flex; gap: 8px; align-items: center; padding-bottom: 10px; }
+.patterns-controls [hidden] { display: none !important; }
+.patterns-summary { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-bottom: 24px; }
+.patterns-summary > div { padding: 17px 22px; border-left: 3px solid #a7c1d7; background: #e9eff5; border-radius: 3px; }
+.patterns-summary span { display: block; font-size: 13px; color: var(--dashboard-muted); }
+.patterns-summary strong { display: block; font-size: 26px; line-height: 1.35; margin-top: 6px; }
+.patterns-card { border: 1px solid var(--dashboard-border); border-radius: 9px; background: white; padding: 26px 28px 20px; }
+.patterns-chart-heading { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 15px; margin-bottom: 16px; }
+.patterns-chart-heading h2 { font-size: 22px; margin: 0 0 6px; border: none; padding: 0; }
+.patterns-chart-heading p { color: var(--dashboard-muted); font-size: 13px; margin: 0; }
+.patterns-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; padding-top: 5px; }
+.patterns-legend span { display: flex; align-items: center; gap: 7px; }
+.patterns-legend i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.patterns-scroll { overflow-x: auto; }
+.patterns-chart { min-width: 680px; position: relative; }
+.patterns-chart svg { width: 100%; height: auto; display: block; }
+.patterns-chart .chart-tick { fill: #60758a; font-size: 13px; }
+.patterns-chart .chart-axis { fill: #34536f; font-size: 14px; }
+.patterns-chart circle:focus { outline: 3px solid #b78940; }
+.pattern-tooltip { position: absolute; top: 4px; left: 90px; right: 20px; padding: 8px 12px; background: #102c48ee; color: white; font-size: 13px; border-radius: 4px; pointer-events: none; }
+.patterns-message { font-size: 12px; color: var(--dashboard-muted); margin: 4px 0 16px; }
+.patterns-table { font-size: 13px; }
+.patterns-table summary { cursor: pointer; color: #24659a; }
+.patterns-table > div { overflow-x: auto; }
+.patterns-table table { width: 100%; margin-top: 15px; border-collapse: collapse; white-space: nowrap; }
+.patterns-table td, .patterns-table th { border-bottom: 1px solid #e0e7ee; text-align: right; padding: 9px; }
+.patterns-table th:first-child { text-align: left; }
+.patterns-notes { margin: 24px 0 0; font-size: 13px; color: var(--dashboard-muted); line-height: 1.65; max-width: 1040px; }
+.patterns-notes strong { color: var(--dashboard-ink); }
+.patterns-notes p { margin: 8px 0; }
+@media(max-width: 650px) {
+ .patterns-shell { padding: 28px 18px; }
+ .patterns-heading h1 { font-size: 29px; }
+ .patterns-card { padding: 20px 14px; }
+ .patterns-summary { grid-template-columns: 1fr; gap: 9px; }
+ .patterns-summary > div { display: flex; justify-content: space-between; align-items: center; padding: 12px; gap: 10px; }
+ .patterns-summary strong { font-size: 21px; margin: 0; }
+ .patterns-controls { gap: 12px; }
+ .patterns-controls select { min-width: 150px; }
+}
