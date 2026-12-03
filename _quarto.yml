@@ -5,7 +5,6 @@ project:
     - index.qmd
     - weekday-weekend.qmd
     - time-of-day.qmd
-    - methods-data.qmd
   resources:
     - assets/
     - maps/
@@ -27,8 +26,6 @@ website:
         text: Weekday vs Weekend
       - href: time-of-day.qmd
         text: Time of Day
-      - href: methods-data.qmd
-        text: Methods & Data
 
 format:
   html:

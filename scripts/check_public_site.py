@@ -8,7 +8,7 @@ import json
 from prepare_public_assets import read_map_data
 
 SITE = Path(__file__).resolve().parents[1]
-PAGES = ['index.html', 'weekday-weekend.html', 'time-of-day.html', 'methods-data.html']
+PAGES = ['index.html', 'weekday-weekend.html', 'time-of-day.html']
 
 
 class LocalLinks(HTMLParser):
@@ -51,6 +51,7 @@ def check(source_only=False):
         assert file.is_file(), f'Missing page: {page}'
         html = file.read_text()
         assert 'navbar' in html and 'assets/dashboard.js' in html
+    assert not (output / 'methods-data.html').exists(), 'Removed page remains in the build output'
     for file in output.rglob('*.html'):
         parser = LocalLinks()
         parser.feed(file.read_text())
@@ -66,7 +67,7 @@ def check(source_only=False):
     assert not list(output.rglob('*.csv'))
     assert not list(output.rglob('*.csv.gz'))
     assert not list(output.rglob('*.ipynb'))
-    print('Four pages, local links, logo, and aggregate map passed publication checks.')
+    print('Three pages, local links, logo, and aggregate map passed publication checks.')
 
 
 if __name__ == '__main__':

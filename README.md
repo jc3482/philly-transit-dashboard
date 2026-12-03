@@ -1,15 +1,14 @@
 # Philadelphia transit dashboard
 
-A static Quarto website with an existing interactive boarding map and a weekday and holiday analysis, plus two empty page previews.
+A static Quarto website with an existing interactive boarding map and a weekday and holiday analysis, plus an empty Time of Day page preview.
 
 ## Pages
 
 * Overview contains the monthly Leaflet map, travel type filters, top 15 stops, and timeline.
 * Weekday vs Weekend compares average Monday to Sunday trips and daily counts around Thanksgiving, Black Friday, and Christmas. Switch between year and travel type comparisons.
 * Time of Day is an empty page for a future analysis.
-* Methods & Data is an empty page for project notes.
 
-Time of Day and Methods & Data deliberately have no charts or findings yet.
+Time of Day deliberately has no charts or findings yet.
 
 ## Architecture
 
@@ -48,7 +47,7 @@ Inside the original research project, run `.venv-geo/bin/python pipeline/build_d
 ## Edit the interface
 
 * `_quarto.yml` defines the page list and navigation.
-* The four `.qmd` files define page content.
+* The three `.qmd` files define page content.
 * `assets/dashboard.css` controls the shared layout and appearance.
 * `assets/dashboard.js` adapts the embedded map to the dashboard shell.
 * `maps/monthly-boarding.html` is the prepared map, not its editable source template. Edit `pipeline/templates/monthly_leaflet.html` in the research workspace and regenerate it before staging an update.
