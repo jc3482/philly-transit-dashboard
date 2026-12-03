@@ -73,3 +73,9 @@ The standalone map still works separately. This website uses multiple files and 
 `assets/weekday-weekend-data.js` contains only daily trip counts by mode and calendar metadata. In the research workspace, `pipeline/build_weekday_weekend.py` generates it from the matched trip records and reconciles every monthly mode total against the Overview map. `pipeline/build_dashboard.py` refreshes both analyses.
 
 The weekday chart averages observed dates rather than summing unequal numbers of weekdays. Holiday windows cover seven days before and after the actual holiday. Missing dates stay missing. The named holiday exclusion only removes Thanksgiving, Black Friday, and Christmas. Local New York timestamps are used as recorded. No UTC conversion is applied.
+
+## Private traffic statistics
+
+`assets/analytics.js` loads Cloudflare Web Analytics on the public dashboard only, once its public site token is configured. The shared footer includes it on all three outer pages. The standalone map and its iframe are not instrumented. Local previews are excluded. Hosting stays on GitHub Pages.
+
+Register `jc3482.github.io` in Cloudflare Web Analytics and copy the public token from its installation snippet into `assets/analytics.js`. This token belongs in browser code; do not use a Cloudflare account API token. View Visits and Page views by date and path in your Cloudflare account. No public counter is shown. Visits follow Cloudflare's definition and are not an exact count of distinct people. The first metrics appear only after the configured site is deployed and visited.
